@@ -1,146 +1,170 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
-
-## About Laravel
-
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
-
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-
 # Sistem Informasi Mahasiswa (SIM)
 
-## Deskripsi Proyek
-Sistem Informasi Mahasiswa (SIM) merupakan aplikasi berbasis web yang dikembangkan menggunakan framework Laravel. Aplikasi ini bertujuan untuk membantu pengelolaan data mahasiswa, program studi, dan informasi akademik secara terstruktur dan efisien.
-
-## Tujuan
-1. Mempermudah pengelolaan data mahasiswa.
-2. Mempermudah pengelolaan data program studi.
-3. Menyediakan sistem autentikasi pengguna.
-4. Membantu penyajian informasi melalui dashboard.
-
-## Fitur Utama
-- **Autentikasi:** Login, registrasi, dan logout.
-- **Data Mahasiswa:** Pengelolaan NIM, nama, program studi, angkatan, dan email.
-- **Program Studi:** Pengelolaan kode dan nama program studi.
-- **Pengguna:** Manajemen akun pengguna.
-- **Dashboard:** Menampilkan statistik jumlah mahasiswa dan sebaran program studi.
-- **Pencarian dan Filter:** Pencarian mahasiswa berdasarkan NIM, nama, dan program studi.
+Aplikasi web **Sistem Informasi Mahasiswa (SIM)** berbasis **Laravel 12** dengan konsep desain **Modern Classic Academic – Gen Z Edition**. Aplikasi ini dirancang untuk memudahkan pengelolaan data mahasiswa, program studi, pengguna, serta menyajikan statistik akademik secara dinamis melalui dashboard yang responsif.
 
 ## Teknologi yang Digunakan
-- PHP 8.1 atau lebih baru.
-- Laravel Framework.
-- Composer.
-- MySQL atau database yang dikonfigurasi pada proyek.
-- Git dan GitHub.
-- Node.js untuk pengelolaan frontend jika diperlukan.
+
+- **Backend:** Laravel 12 (PHP 8.2+)
+- **Database:** MySQL / SQLite (konfigurasi melalui `.env`)
+- **Frontend:** Blade Template, Alpine.js
+- **Styling:** Tailwind CSS (Palet: Midnight Navy `#17263F`, Warm Beige `#E9E1D2`, Classic Gold `#B99A62`, Off White `#F7F7F4`, Forest Green `#263C35`)
+- **Tipografi & Ikon:** Plus Jakarta Sans, Inter, Lucide Icons
+- **Build Tool:** Vite
+- **Autentikasi:** Laravel Breeze + Role-based Access Control (`admin`, `operator`, `mahasiswa`)
+- **Version Control:** Git dan GitHub
+
+## Daftar Fitur
+
+1. **Autentikasi & Otorisasi Berbasis Role**
+   - Login, registrasi publik (otomatis sebagai role `mahasiswa`), lupa kata sandi, dan logout.
+   - Tombol tampil/sembunyikan kata sandi pada halaman login dan registrasi.
+   - Penolakan login untuk akun yang dinonaktifkan (`is_active = false`).
+   - Proteksi seluruh halaman internal menggunakan middleware `auth`, `active`, dan `role`.
+2. **Dashboard Akademik Dinamis**
+   - Kartu statistik real-time dari database: Total Mahasiswa, Program Studi, Total Pengguna, dan Jumlah Angkatan.
+   - Visualisasi grafik jumlah mahasiswa per angkatan, distribusi per program studi, dan akumulasi pertumbuhan mahasiswa.
+   - Aktivitas terbaru (`ActivityLog`), notifikasi navbar, informasi sistem, profil pengguna aktif, dan jam sistem live.
+   - Empty state informatif ketika database masih kosong.
+3. **Manajemen Data Mahasiswa (CRUD)**
+   - Tambah, lihat detail (`show`), edit, dan hapus mahasiswa dengan modal konfirmasi.
+   - Pencarian berdasarkan NIM, nama, atau email serta filter Program Studi dan Angkatan.
+   - Pagination dan validasi keunikan NIM serta email pada tabel `mahasiswas`.
+   - Role `mahasiswa` hanya dapat melihat data akademik miliknya sendiri.
+4. **Manajemen Program Studi (CRUD)**
+   - Tambah, edit, hapus, dan pencarian Program Studi (`kode`, `nama`) oleh `admin` dan `operator`.
+   - Relasi `Prodi` (`hasMany`) dan `Mahasiswa` (`belongsTo` via `prodi_id`).
+5. **Manajemen Pengguna & Profil**
+   - Halaman khusus `admin` untuk melihat daftar pengguna, mengubah role, mengaktifkan/menonaktifkan akun, dan mereset kata sandi.
+   - Halaman **Profil Saya** dan **Pengaturan** untuk seluruh pengguna yang login.
+6. **Responsive Design**
+   - Sidebar desktop yang berubah menjadi drawer pada perangkat mobile, tabel responsif dengan tampilan kartu di mobile, dan tata letak bebas horizontal overflow.
 
 ## Persyaratan Instalasi
-Pastikan perangkat telah memiliki:
-- PHP.
-- Composer.
-- Git.
-- Web server dan database.
-- Node.js dan NPM jika diperlukan untuk frontend.
 
-## Cara Instalasi
+Pastikan perangkat Anda telah terpasang:
+- PHP `^8.2` (ekstensi `pdo_mysql` / `pdo_sqlite`, `mbstring`, `openssl`, `fileinfo`)
+- Composer
+- Node.js & NPM
+- MySQL (atau SQLite untuk pengembangan lokal)
+- Git
 
-1. Clone repository:
+## Cara Instalasi & Konfigurasi Database
 
-   `git clone URL-REPOSITORY-GITHUB`
+1. **Clone repository:**
+   ```bash
+   git clone https://github.com/DanielSusilo/sim.git
+   cd sim
+   ```
 
-2. Masuk ke direktori proyek:
+2. **Instal dependensi PHP dan JavaScript:**
+   ```bash
+   composer install
+   npm install
+   ```
 
-   `cd sim`
+3. **Salin file konfigurasi lingkungan:**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-3. Instal dependensi:
+4. **Konfigurasi database pada `.env`:**
+   Untuk MySQL:
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=sim_db
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
 
-   `composer install`
+5. **Jalankan migrasi dan seeder awal:**
+   ```bash
+   php artisan migrate --seed
+   ```
 
-4. Salin file konfigurasi:
+## Cara Menjalankan Aplikasi
 
-   `Copy-Item .env.example .env`
+Jalankan build frontend dan server pengembangan Laravel:
+```bash
+npm run build
+php artisan serve
+```
+Atau jalankan dalam mode pengembangan bersamaan (`vite` + `artisan serve`):
+```bash
+composer run dev
+```
+Buka browser pada `http://127.0.0.1:8000`.
 
-5. Atur konfigurasi database pada file `.env`.
+## Struktur Folder Utama
 
-6. Generate application key:
+```text
+app/
+├── Http/
+│   ├── Controllers/
+│   │   ├── Auth/                 # Controller autentikasi Laravel Breeze
+│   │   ├── DashboardController.php
+│   │   ├── MahasiswaController.php
+│   │   ├── ProdiController.php
+│   │   ├── ProfileController.php
+│   │   └── UserController.php
+│   └── Middleware/
+│       ├── EnsureUserIsActive.php
+│       └── RoleMiddleware.php
+└── Models/
+    ├── ActivityLog.php
+    ├── Mahasiswa.php
+    ├── Prodi.php
+    └── User.php
+database/
+├── migrations/                   # Skema tabel & relasi prodi_id, user_id, role
+└── seeders/                      # DatabaseSeeder (prodi & akun default)
+resources/
+├── css/app.css                   # Design tokens Modern Classic Academic
+└── views/
+    ├── auth/                     # Login, registrasi, reset password
+    ├── components/               # Icon Lucide, logo, modal konfirmasi, flash alert
+    ├── layouts/                  # App sidebar+navbar layout & guest layout
+    ├── mahasiswa/                # index, create, edit, show
+    ├── prodi/                    # index, create, edit
+    ├── profile/                  # Profil pengguna
+    ├── settings/                 # Pengaturan akun
+    └── users/                    # Manajemen pengguna (admin)
+tests/
+└── Feature/                      # Pengujian autentikasi, role, CRUD mahasiswa, prodi, user
+```
 
-   `php artisan key:generate`
+## Informasi Autentikasi dan Role
 
-7. Jalankan migration:
+Terdapat 3 role pada sistem:
+- **`admin`**: Akses penuh ke Dashboard, Data Mahasiswa, Program Studi, Manajemen Pengguna, Profil, dan Pengaturan.
+- **`operator`**: Akses ke Dashboard, Data Mahasiswa, Program Studi, Profil, dan Pengaturan.
+- **`mahasiswa`**: Akses ke Dashboard, informasi akademik miliknya sendiri, Profil, dan Pengaturan.
 
-   `php artisan migrate`
+Registrasi publik (`/register`) **selalu** membuat akun dengan role `mahasiswa`.
 
-8. Jalankan aplikasi:
+Akun bawaan hasil `php artisan db:seed`:
+- **Admin:** `admin@sim.ac.id` / `password`
+- **Operator:** `operator@sim.ac.id` / `password`
+- **Mahasiswa:** `mahasiswa@sim.ac.id` / `password`
 
-   `php artisan serve`
+## Cara Menjalankan Pengujian
 
-9. Buka browser pada alamat:
+```bash
+php artisan test
+# atau langsung melalui PHPUnit:
+php vendor/phpunit/phpunit/phpunit
+```
+Pastikan build aset dan daftar route juga terverifikasi:
+```bash
+npm run build
+php artisan route:list
+```
 
-   `http://127.0.0.1:8000`
+## Panduan Git
 
-## Pengelolaan Versi
-Proyek menggunakan Git dan GitHub sebagai sistem pengelolaan versi.
-
-Perintah dasar:
-- `git status` – melihat status perubahan.
-- `git add .` – menambahkan perubahan.
-- `git commit -m "pesan"` – menyimpan perubahan.
-- `git push origin main` – mengirim perubahan ke GitHub.
-- `git pull origin main` – mengambil perubahan terbaru.
-
-## Catatan
-Folder `vendor/`, `node_modules/`, dan file `.env` tidak boleh dimasukkan ke repository karena berisi dependensi dan konfigurasi lokal atau informasi sensitif.
-
----
-Proyek Praktikum Version Control System (VCS) – Laravel SIM.
+- Branch utama: `main` (selalu dijaga dalam kondisi stabil).
+- Pengembangan fitur dilakukan pada branch terpisah (`fitur/*`, `fix/*`, `docs/*`).
+- Gunakan format **Conventional Commits** (`feat:`, `fix:`, `style:`, `test:`, `docs:`, `refactor:`).
+- File `.env`, `vendor/`, `node_modules/`, dan `public/build/` diabaikan oleh `.gitignore` dan tidak boleh di-commit.
