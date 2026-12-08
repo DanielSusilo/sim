@@ -30,11 +30,11 @@ class MahasiswaController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'nim' => 'required|unique:mahasiswa,nim',
+            'nim' => 'required|unique:mahasiswas,nim',
             'nama' => 'required',
             'prodi' => 'required',
             'angkatan' => 'required',
-            'email' => 'required|email|unique:mahasiswa,email',
+            'email' => 'required|email|unique:mahasiswas,email',
             'alamat' => 'required',
         ]);
 
@@ -68,11 +68,11 @@ class MahasiswaController extends Controller
     public function update(Request $request, string $id)
     {
         $request->validate([
-            'nim' => 'required|unique:mahasiswa,nim,' . $id,
+            'nim' => 'required|unique:mahasiswas,nim,' . $id,
             'nama' => 'required',
             'prodi' => 'required',
             'angkatan' => 'required',
-            'email' => 'required|email|unique:mahasiswa,email,' . $id,
+            'email' => 'required|email|unique:mahasiswas,email,' . $id,
             'alamat' => 'required',
         ]);
 
