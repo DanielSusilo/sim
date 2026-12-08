@@ -21,8 +21,8 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         <style>[x-cloak] { display: none !important; }</style>
     </head>
-    <body class="font-sans antialiased bg-offwhite text-navy-700">
-        <div x-data="{ sidebarOpen: false }" class="min-h-screen flex bg-offwhite">
+    <body class="font-sans antialiased bg-offwhite text-navy-700 overflow-x-hidden">
+        <div x-data="{ sidebarOpen: false }" class="min-h-screen flex bg-offwhite overflow-x-hidden">
             @include('layouts.sidebar')
 
             <!-- Main Content Area -->
