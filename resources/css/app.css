@@ -1,3 +1,51 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-offwhite text-navy-700 antialiased selection:bg-gold-200 selection:text-navy-900;
+    }
+}
+
+@layer components {
+    .sim-card {
+        @apply bg-white rounded-2xl border border-beige-200/80 shadow-soft transition-all duration-200;
+    }
+
+    .sim-card-hover {
+        @apply sim-card hover:shadow-card hover:-translate-y-0.5;
+    }
+
+    .sim-btn-primary {
+        @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-700 text-white text-sm font-semibold shadow-sm hover:bg-navy-600 focus:outline-none focus:ring-2 focus:ring-gold-400 focus:ring-offset-2 transition-all duration-150 disabled:opacity-50;
+    }
+
+    .sim-btn-gold {
+        @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gold-400 text-navy-900 text-sm font-semibold shadow-sm hover:bg-gold-300 focus:outline-none focus:ring-2 focus:ring-navy-700 focus:ring-offset-2 transition-all duration-150;
+    }
+
+    .sim-btn-secondary {
+        @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-beige-100 text-navy-700 border border-beige-300 text-sm font-semibold hover:bg-beige-200 focus:outline-none focus:ring-2 focus:ring-gold-400 focus:ring-offset-2 transition-all duration-150;
+    }
+
+    .sim-btn-danger {
+        @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 text-white text-sm font-semibold shadow-sm hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-all duration-150;
+    }
+
+    .sim-input {
+        @apply w-full rounded-xl border-beige-300 bg-offwhite/60 text-navy-800 placeholder-navy-300 text-sm focus:border-navy-700 focus:bg-white focus:ring-2 focus:ring-gold-400/40 transition-all duration-150;
+    }
+
+    .sim-label {
+        @apply block text-xs font-semibold uppercase tracking-wider text-navy-500 mb-1.5;
+    }
+
+    .sim-badge {
+        @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold;
+    }
+}
