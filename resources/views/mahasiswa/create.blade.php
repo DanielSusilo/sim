@@ -1,53 +1,82 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Mahasiswa - SIM</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 40px; background: #f8fafc; color: #1e293b; }
-        .container { max-width: 600px; margin: auto; background: #fff; padding: 24px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
-        .form-group { margin-bottom: 14px; }
-        label { display: block; font-weight: bold; margin-bottom: 6px; font-size: 14px; }
-        input, textarea { width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 5px; box-sizing: border-box; }
-        .btn { padding: 9px 16px; background: #2563eb; color: #fff; border: none; border-radius: 5px; cursor: pointer; font-size: 14px; }
-        .btn-back { display: inline-block; margin-left: 8px; color: #475569; text-decoration: none; font-size: 14px; }
-    </style>
-</head>
-<body>
-<div class="container">
-    <h1>Tambah Data Mahasiswa</h1>
+<x-app-layout>
+    <x-slot name="title">Tambah Mahasiswa</x-slot>
+    <x-slot name="breadcrumb">
+        <a href="{{ route('dashboard') }}" class="hover:text-navy-700">Dashboard</a>
+        <x-icon name="chevron-right" class="w-3.5 h-3.5" />
+        <a href="{{ route('mahasiswa.index') }}" class="hover:text-navy-700">Data Mahasiswa</a>
+        <x-icon name="chevron-right" class="w-3.5 h-3.5" />
+        <span class="text-navy-700 font-semibold">Tambah</span>
+    </x-slot>
+    <x-slot name="header">Tambah Data Mahasiswa</x-slot>
 
-    <form action="{{ route('mahasiswa.store') }}" method="POST">
-        @csrf
-        <div class="form-group">
-            <label for="nim">NIM</label>
-            <input type="text" id="nim" name="nim" required>
-        </div>
-        <div class="form-group">
-            <label for="nama">Nama Lengkap</label>
-            <input type="text" id="nama" name="nama" required>
-        </div>
-        <div class="form-group">
-            <label for="prodi">Program Studi</label>
-            <input type="text" id="prodi" name="prodi" placeholder="Contoh: Teknik Informatika">
-        </div>
-        <div class="form-group">
-            <label for="angkatan">Angkatan</label>
-            <input type="text" id="angkatan" name="angkatan" placeholder="Contoh: 2023">
-        </div>
-        <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email">
-        </div>
-        <div class="form-group">
-            <label for="alamat">Alamat</label>
-            <textarea id="alamat" name="alamat" rows="3"></textarea>
-        </div>
+    <div class="max-w-2xl">
+        <div class="sim-card p-6 sm:p-8">
+            <div class="mb-6 pb-4 border-b border-beige-200">
+                <h2 class="text-lg font-bold text-navy-800">Formulir Mahasiswa Baru</h2>
+                <p class="text-xs text-navy-400 mt-0.5">Pastikan NIM dan email belum pernah terdaftar sebelumnya.</p>
+            </div>
 
-        <button type="submit" class="btn">Simpan</button>
-        <a href="{{ route('mahasiswa.index') }}" class="btn-back">Kembali</a>
-    </form>
-</div>
-</body>
-</html>
+            <form action="{{ route('mahasiswa.store') }}" method="POST" class="space-y-5">
+                @csrf
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <x-input-label for="nim" value="NIM" />
+                        <x-text-input id="nim" name="nim" type="text" :value="old('nim')" placeholder="Contoh: 2024010001" required />
+                        <x-input-error :messages="$errors->get('nim')" class="mt-1.5" />
+                    </div>
+
+                    <div>
+                        <x-input-label for="angkatan" value="Angkatan" />
+                        <x-text-input id="angkatan" name="angkatan" type="text" :value="old('angkatan')" placeholder="Contoh: 2024" required />
+                        <x-input-error :messages="$errors->get('angkatan')" class="mt-1.5" />
+                    </div>
+                </div>
+
+                <div>
+                    <x-input-label for="nama" value="Nama Lengkap" />
+                    <x-text-input id="nama" name="nama" type="text" :value="old('nama')" placeholder="Masukkan nama lengkap mahasiswa" required />
+                    <x-input-error :messages="$errors->get('nama')" class="mt-1.5" />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <x-input-label for="prodi_id" value="Program Studi" />
+                        <select id="prodi_id" name="prodi_id" class="sim-input" required>
+                            <option value="">Pilih Program Studi</option>
+                            @foreach ($prodis as $prodi)
+                                <option value="{{ $prodi->id }}" @selected((string) old('prodi_id') === (string) $prodi->id)>
+                                    {{ $prodi->kode }} — {{ $prodi->nama }}
+                                </option>
+                            @endforeach
+                        </select>
+                        <x-input-error :messages="$errors->get('prodi_id')" class="mt-1.5" />
+                    </div>
+
+                    <div>
+                        <x-input-label for="email" value="Email" />
+                        <x-text-input id="email" name="email" type="email" :value="old('email')" placeholder="mahasiswa@sim.ac.id" required />
+                        <x-input-error :messages="$errors->get('email')" class="mt-1.5" />
+                    </div>
+                </div>
+
+                <div>
+                    <x-input-label for="alamat" value="Alamat Lengkap" />
+                    <textarea id="alamat" name="alamat" rows="3" class="sim-input" placeholder="Masukkan alamat lengkap" required>{{ old('alamat') }}</textarea>
+                    <x-input-error :messages="$errors->get('alamat')" class="mt-1.5" />
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-4 border-t border-beige-200">
+                    <a href="{{ route('mahasiswa.index') }}" class="sim-btn-secondary">
+                        <x-icon name="arrow-left" class="w-4 h-4" />
+                        <span>Kembali</span>
+                    </a>
+                    <button type="submit" class="sim-btn-primary">
+                        <x-icon name="check" class="w-4 h-4" />
+                        <span>Simpan Mahasiswa</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</x-app-layout>
